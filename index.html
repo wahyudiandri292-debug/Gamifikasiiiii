@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Petualangan Fiqih – PAI MTs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --green-dark: #1a5c38;
+  --green-main: #2e8b57;
+  --green-light: #4caf76;
+  --green-pale: #d4edda;
+  --gold: #d4a017;
+  --gold-light: #f5c842;
+  --bg: #f0f7f0;
+  --bg2: #e8f5e9;
+  --card-bg: #ffffff;
+  --text: #1a2e1a;
+  --text2: #4a6a4a;
+  --text3: #7a9a7a;
+  --border: #c8e6c9;
+  --shadow: 0 4px 20px rgba(46,139,87,0.12);
+  --shadow-lg: 0 8px 40px rgba(46,139,87,0.2);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+body.dark-mode {
+  --bg: #0d1f0d;
+  --bg2: #142014;
+  --card-bg: #1c2e1c;
+  --text: #e8f5e8;
+  --text2: #a8c8a8;
+  --text3: #6a9a6a;
+  --border: #2a4a2a;
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --green-pale: #1c3a24;
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ===== SCREEN SYSTEM ===== */
+.screen { display:none; min-height:100vh; }
+.screen.active { display:block; }
+
+/* ===== HOME SCREEN ===== */
+#screen-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d3d1f 0%, #1a5c38 40%, #2e8b57 100%);
+  position: relative;
+  overflow: hidden;
+}
+#screen-home.active { display:flex; }
+
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 1px, transparent 1px),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 2px, transparent 2px);
+  background-size: 60px 60px, 80px 80px, 40px 40px;
+  animation: patternMove 20s linear infinite;
+}
+@keyframes patternMove { to { background-position: 60px 60px, -80px -80px, 40px -40px; } }
+
+.home-container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.logo-area { margin-bottom: 24px; }
+.logo-icon {
+  font-size: 64px;
+  display: block;
+  animation: floatIcon 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(255,255,255,0.3));
+}
+@keyframes floatIcon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.game-title {
+  font-family: 'Amiri', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  margin-bottom: 6px;
+}
+.game-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.home-desc {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.home-desc strong { color: #f5c842; }
+
+.tp-box {
+  background: rgba(245,200,66,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245,200,66,0.4);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+.tp-box-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f5c842;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tp-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tp-box ul li {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.tp-box ul li::before {
+  content: '✦';
+  color: #f5c842;
+  font-size: 0.7rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* TP Banner on menu screen */
+.tp-banner {
+  background: linear-gradient(135deg, var(--green-pale), #fff9e6);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.tp-banner-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tp-banner ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tp-banner ul li {
+  font-size: 0.83rem;
+  color: var(--text2);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tp-banner ul li .tp-num {
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.dark-mode .tp-banner {
+  background: linear-gradient(135deg, var(--bg2), #2a2000);
+}
+.dark-mode .tp-banner ul li { color: var(--text2); }
+
+.player-preview {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.preview-info { display:flex; flex-direction:column; gap:4px; text-align:left; }
+.preview-info span:first-child { color:#fff; font-weight:700; font-size:0.95rem; }
+.preview-info span:last-child { color:rgba(255,255,255,0.65); font-size:0.8rem; }
+.preview-xp { display:flex; flex-direction:column; gap:6px; align-items:flex-end; min-width:120px; }
+.preview-xp span { color: var(--gold-light); font-size:0.85rem; font-weight:700; }
+.xp-bar-mini { width:120px; height:6px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; }
+.xp-fill-mini { height:100%; background: linear-gradient(90deg, #f5c842, #ff9800); border-radius:3px; width:0%; transition:width 0.5s; }
+
+.home-buttons { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #2e8b57, #4caf76);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(46,139,87,0.4);
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: 0.5px;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(46,139,87,0.5); filter:brightness(1.1); }
+.btn-primary:active { transform:translateY(0); }
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #1a2e1a;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(212,160,23,0.4);
+  font-family: 'Nunito', sans-serif;
+}
+.btn-secondary:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(212,160,23,0.5); }
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-outline:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.8); }
+.screen:not(#screen-home) .btn-outline {
+  color: var(--green-main);
+  border-color: var(--green-main);
+}
+.btn-outline.danger { color:#e53935; border-color:#e53935; margin-top:16px; width:100%; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #1a2e1a;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 15px rgba(212,160,23,0.4);
+}
+.btn-gold:hover { transform:translateY(-2px); }
+
+.home-progress { color:rgba(255,255,255,0.8); font-size:0.85rem; margin-bottom:16px; }
+.progress-bar-full {
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  height:14px;
+  margin-top:8px;
+  position:relative;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  background: linear-gradient(90deg, #4caf76, #f5c842);
+  border-radius:10px;
+  width:0%;
+  transition:width 0.6s ease;
+}
+#homeProgressText {
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:0.7rem;
+  font-weight:700;
+  color:#fff;
+}
+
+.dark-toggle {
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dark-toggle:hover { background:rgba(255,255,255,0.25); }
+.dark-toggle-global {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--green-main);
+  border:none;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font-size:1.2rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 15px rgba(46,139,87,0.4);
+}
+.dark-toggle-global:hover { transform:scale(1.1); background:var(--green-dark); }
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  background:var(--card-bg);
+  border-bottom:2px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.top-bar h2 {
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--green-main);
+  flex:1;
+  text-align:center;
+}
+.back-btn {
+  background:none;
+  border:none;
+  color:var(--green-main);
+  font-weight:700;
+  font-size:0.9rem;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  padding:6px 10px;
+  border-radius:8px;
+  transition:background 0.2s;
+  white-space:nowrap;
+}
+.back-btn:hover { background:var(--green-pale); }
+.hud { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+.hud span { font-size:0.75rem; font-weight:700; }
+.hud span:first-child { color:var(--gold); }
+.hud span:last-child { color:var(--text3); }
+.game-score-display { font-size:0.85rem; font-weight:700; color:var(--gold); }
+
+/* ===== CONTENT AREA ===== */
+.content-area {
+  max-width:680px;
+  margin:0 auto;
+  padding:20px 16px 40px;
+}
+
+/* ===== GUIDE SCREEN ===== */
+.guide-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; }
+@media(max-width:480px){ .guide-grid { grid-template-columns:1fr; } }
+.guide-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+  transition:transform 0.2s;
+}
+.guide-card:hover { transform:translateY(-3px); }
+.guide-icon { font-size:2rem; margin-bottom:10px; }
+.guide-card h3 { font-size:0.95rem; font-weight:800; color:var(--green-dark); margin-bottom:6px; }
+.guide-card p { font-size:0.82rem; color:var(--text2); line-height:1.5; }
+.guide-card strong { color:var(--green-main); }
+.xp-table { background:var(--card-bg); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
+.xp-table h3 { font-size:1rem; font-weight:800; color:var(--green-dark); margin-bottom:14px; text-align:center; }
+table { width:100%; border-collapse:collapse; }
+th { background:var(--green-main); color:#fff; padding:10px 14px; font-size:0.85rem; text-align:left; }
+th:first-child { border-radius:8px 0 0 0; }
+th:last-child { border-radius:0 8px 0 0; }
+td { padding:10px 14px; font-size:0.85rem; color:var(--text2); border-bottom:1px solid var(--border); }
+tr:hover td { background:var(--green-pale); }
+
+/* ===== MENU SCREEN ===== */
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+.stat-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px; text-align:center; box-shadow:var(--shadow); }
+.stat-val { font-size:1.6rem; font-weight:900; color:var(--green-main); }
+.stat-lbl { font-size:0.72rem; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-top:3px; }
+.xp-bar-container { background:var(--card-bg); border-radius:var(--radius-sm); padding:12px 16px; margin-bottom:20px; box-shadow:var(--shadow); }
+.xp-bar { background:var(--border); border-radius:10px; height:12px; overflow:hidden; margin-bottom:6px; }
+.xp-fill { height:100%; background:linear-gradient(90deg,var(--green-main),var(--gold-light)); border-radius:10px; width:0%; transition:width 0.5s; }
+#menuXPText { font-size:0.78rem; color:var(--text3); text-align:center; font-weight:600; }
+
+.level-cards { display:flex; flex-direction:column; gap:14px; margin-bottom:24px; }
+.level-card {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:all 0.3s;
+  box-shadow:var(--shadow);
+}
+.level-card:hover { transform:translateY(-2px); border-color:var(--green-light); box-shadow:var(--shadow-lg); }
+.level-badge-icon { font-size:2.4rem; flex-shrink:0; }
+.level-info { flex:1; }
+.level-info h3 { font-size:0.75rem; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+.level-info h4 { font-size:1rem; font-weight:800; color:var(--green-dark); margin-bottom:4px; }
+.level-info p { font-size:0.78rem; color:var(--text2); line-height:1.4; margin-bottom:8px; }
+.level-progress-bar { background:var(--border); border-radius:5px; height:5px; overflow:hidden; }
+.level-prog-fill { height:100%; background:linear-gradient(90deg,var(--green-main),var(--green-light)); border-radius:5px; width:0%; transition:width 0.6s; }
+.level-status { font-size:1.4rem; flex-shrink:0; }
+
+.games-section { margin-bottom:24px; }
+.games-section h3, .badges-section h3 { font-size:1rem; font-weight:800; color:var(--green-dark); margin-bottom:14px; }
+.games-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.game-btn {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-family:'Nunito',sans-serif;
+  box-shadow:var(--shadow);
+}
+.game-btn:hover { transform:translateY(-2px); border-color:var(--green-light); box-shadow:var(--shadow-lg); }
+.game-icon { font-size:1.8rem; }
+.game-name { font-size:0.82rem; font-weight:700; color:var(--text); }
+.game-xp { font-size:0.72rem; font-weight:700; color:var(--green-main); background:var(--green-pale); padding:2px 8px; border-radius:20px; }
+.game-btn-quiz { border-color:var(--gold); background:linear-gradient(135deg,#fff9e6,var(--card-bg)); }
+.game-btn-quiz .game-xp { color:var(--gold); background:#fff3cd; }
+.dark-mode .game-btn-quiz { background:linear-gradient(135deg,#2a2000,var(--card-bg)); }
+
+.badges-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.badge-item {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px;
+  text-align:center;
+  transition:all 0.3s;
+}
+.badge-item.earned { border-color:var(--gold); background:linear-gradient(135deg,#fff9e6,var(--card-bg)); box-shadow:0 0 15px rgba(212,160,23,0.2); }
+.dark-mode .badge-item.earned { background:linear-gradient(135deg,#2a2000,var(--card-bg)); }
+.badge-icon { font-size:2rem; margin-bottom:6px; filter:grayscale(1); opacity:0.4; transition:all 0.3s; }
+.badge-item.earned .badge-icon { filter:none; opacity:1; animation:badgePop 0.5s ease; }
+@keyframes badgePop { 0%{transform:scale(0.5)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.badge-name { font-size:0.78rem; font-weight:700; color:var(--text2); }
+.badge-item.earned .badge-name { color:var(--gold); }
+
+/* ===== MATERI SCREEN ===== */
+.materi-area { padding-bottom: 60px; }
+.materi-card {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.3s;
+  box-shadow:var(--shadow);
+}
+.materi-card:hover { border-color:var(--green-light); box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+.materi-card.read { border-color:var(--green-light); }
+.materi-card.read .read-indicator { background:var(--green-main); color:#fff; }
+.materi-card h3 {
+  padding:14px 18px;
+  font-size:0.95rem;
+  font-weight:800;
+  color:var(--green-dark);
+  background:var(--green-pale);
+  border-bottom:1px solid var(--border);
+}
+.materi-content { padding:16px 18px; display:none; line-height:1.7; }
+.materi-card.open .materi-content { display:block; animation:slideDown 0.3s ease; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.materi-content p { margin-bottom:10px; font-size:0.88rem; color:var(--text2); }
+.materi-content h4 { font-size:0.85rem; font-weight:800; color:var(--green-dark); margin:12px 0 6px; }
+.materi-content ul, .materi-content ol { padding-left:20px; margin-bottom:10px; }
+.materi-content li { font-size:0.86rem; color:var(--text2); margin-bottom:5px; line-height:1.6; }
+.materi-content strong { color:var(--green-dark); }
+.read-indicator { padding:10px 18px; font-size:0.78rem; font-weight:700; color:var(--text3); background:var(--bg2); text-align:center; transition:all 0.3s; }
+
+.ayat-box {
+  background: linear-gradient(135deg, #1a5c38, #2e8b57);
+  border-radius:var(--radius-sm);
+  padding:16px;
+  margin-bottom:14px;
+  text-align:center;
+}
+.arabic { font-family:'Amiri',serif; font-size:1.35rem; color:#fff; line-height:2; margin-bottom:8px; direction:rtl; }
+.terjemah { font-size:0.82rem; color:rgba(255,255,255,0.85); font-style:italic; margin-bottom:6px; }
+.sumber { font-size:0.78rem; color:rgba(255,255,255,0.65); font-weight:700; }
+.hadis-box {
+  background: linear-gradient(135deg, #0d3d1f, #1a5c38);
+  border-radius:var(--radius-sm);
+  padding:16px;
+  margin-bottom:14px;
+  text-align:center;
+}
+.info-box {
+  background:var(--green-pale);
+  border-left:4px solid var(--green-main);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:12px 14px;
+  margin:10px 0;
+}
+.info-box p { margin:0; font-size:0.82rem; color:var(--green-dark); }
+.info-box.warning { background:#fff3cd; border-color:#ff9800; }
+.info-box.warning p { color:#7a4f00; }
+
+.comparison-table { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+.comp-item { border-radius:var(--radius-sm); overflow:hidden; border:2px solid var(--border); }
+.comp-header { padding:8px 12px; font-size:0.82rem; font-weight:800; text-align:center; }
+.comp-item.male .comp-header { background:linear-gradient(135deg,#1565c0,#1976d2); color:#fff; }
+.comp-item.female .comp-header { background:linear-gradient(135deg,#880e4f,#c2185b); color:#fff; }
+.comp-body { padding:10px 12px; font-size:0.82rem; text-align:center; color:var(--text2); background:var(--card-bg); }
+.hukum-badge { background:var(--green-main); color:#fff; padding:2px 10px; border-radius:20px; font-size:0.8rem; }
+.hewan-table { border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; margin:10px 0; }
+.hewan-row { display:grid; grid-template-columns:2fr 1.5fr 1fr; gap:0; padding:9px 12px; font-size:0.8rem; border-bottom:1px solid var(--border); }
+.hewan-row.header { background:var(--green-main); color:#fff; font-weight:800; }
+.hewan-row:last-child { border-bottom:none; }
+.hewan-row:not(.header):hover { background:var(--green-pale); }
+.hewan-row span { color:var(--text2); }
+.hewan-row.header span { color:#fff; }
+.hikmah-list { display:flex; flex-direction:column; gap:10px; }
+.hikmah-item { display:flex; align-items:flex-start; gap:12px; background:var(--bg2); border-radius:var(--radius-sm); padding:10px 12px; }
+.hikmah-num { background:var(--green-main); color:#fff; border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800; flex-shrink:0; }
+.hikmah-item p { font-size:0.83rem; color:var(--text2); margin:0; line-height:1.5; }
+.hikmah-item strong { color:var(--green-dark); }
+
+.complete-level-btn {
+  background:linear-gradient(135deg,var(--green-main),var(--green-light));
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:16px 28px;
+  font-size:1rem;
+  font-weight:800;
+  cursor:pointer;
+  width:100%;
+  text-align:center;
+  margin-top:10px;
+  transition:all 0.3s;
+  box-shadow:0 4px 15px rgba(46,139,87,0.4);
+  font-family:'Nunito',sans-serif;
+}
+.complete-level-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(46,139,87,0.5); }
+
+/* ===== GAME AREA ===== */
+.game-area { padding-top:16px; }
+.game-progress-bar { background:var(--border); border-radius:10px; height:8px; overflow:hidden; margin-bottom:8px; }
+.game-prog-fill { height:100%; background:linear-gradient(90deg,var(--green-main),var(--green-light)); border-radius:10px; width:0%; transition:width 0.4s; }
+.question-num { font-size:0.82rem; font-weight:700; color:var(--text3); margin-bottom:16px; text-align:center; }
+.game-instruction { font-size:0.9rem; color:var(--text2); text-align:center; margin-bottom:20px; font-weight:600; }
+
+/* BENAR/SALAH */
+.bs-card {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px 20px;
+  margin-bottom:20px;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+}
+.bs-question { font-size:1rem; font-weight:700; color:var(--text); text-align:center; line-height:1.6; }
+.bs-buttons { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+.bs-btn {
+  padding:18px;
+  border:none;
+  border-radius:var(--radius);
+  font-size:1.1rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-family:'Nunito',sans-serif;
+}
+.true-btn { background:linear-gradient(135deg,#2e8b57,#4caf76); color:#fff; }
+.false-btn { background:linear-gradient(135deg,#c62828,#e53935); color:#fff; }
+.bs-btn:hover { transform:scale(1.04); }
+.feedback {
+  padding:14px;
+  border-radius:var(--radius-sm);
+  text-align:center;
+  font-weight:700;
+  font-size:0.9rem;
+  margin-top:10px;
+  animation:feedbackPop 0.3s ease;
+}
+@keyframes feedbackPop { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+.feedback.correct { background:#d4edda; color:#1a5c38; border:2px solid var(--green-main); }
+.feedback.wrong { background:#fce4ec; color:#880e4f; border:2px solid #e91e63; }
+.dark-mode .feedback.correct { background:#1c3a24; }
+.dark-mode .feedback.wrong { background:#3a1024; }
+
+/* DRAG & DROP (reorder) */
+.drag-list { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.drag-item {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  cursor:grab;
+  box-shadow:var(--shadow);
+  transition:all 0.2s;
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--text);
+}
+.drag-item:hover { border-color:var(--green-light); background:var(--green-pale); }
+.drag-item.dragging { opacity:0.5; border-style:dashed; }
+.drag-handle { color:var(--text3); font-size:1.2rem; cursor:grab; }
+.drag-num { background:var(--green-main); color:#fff; border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800; flex-shrink:0; }
+.drag-text { flex:1; }
+.drag-move-btns { display:flex; gap:4px; }
+.drag-move-btns button {
+  background:var(--green-pale);
+  border:1px solid var(--border);
+  border-radius:6px;
+  width:28px;
+  height:28px;
+  cursor:pointer;
+  font-size:0.9rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.2s;
+}
+.drag-move-btns button:hover { background:var(--green-main); color:#fff; }
+
+/* TEBAK DALIL */
+.dalil-game { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.dalil-item {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+.dalil-ayat {
+  font-family:'Amiri',serif;
+  font-size:0.95rem;
+  color:var(--green-dark);
+  background:var(--green-pale);
+  border-radius:var(--radius-sm);
+  padding:10px;
+  text-align:center;
+  margin-bottom:10px;
+  line-height:1.7;
+  direction:rtl;
+}
+.dalil-terjemah { font-size:0.78rem; color:var(--text3); font-style:italic; margin-bottom:10px; text-align:center; }
+.dalil-select {
+  width:100%;
+  padding:10px 12px;
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-family:'Nunito',sans-serif;
+  font-size:0.88rem;
+  font-weight:600;
+  background:var(--card-bg);
+  color:var(--text);
+  cursor:pointer;
+  transition:border 0.2s;
+}
+.dalil-select:focus { outline:none; border-color:var(--green-main); }
+.dalil-select.correct { border-color:var(--green-main); background:#d4edda; color:#1a5c38; }
+.dalil-select.wrong { border-color:#e53935; background:#fce4ec; color:#880e4f; }
+.dark-mode .dalil-select.correct { background:#1c3a24; }
+.dark-mode .dalil-select.wrong { background:#3a1024; }
+
+/* QUIZ */
+.quiz-header { margin-bottom:16px; }
+.quiz-meta { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+.quiz-meta span { font-size:0.82rem; font-weight:700; color:var(--text3); }
+.quiz-timer { color:var(--green-main) !important; }
+.quiz-timer.urgent { color:#e53935 !important; animation:timerPulse 0.5s infinite; }
+@keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.quiz-card { background:var(--card-bg); border:2px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:16px; box-shadow:var(--shadow); }
+.quiz-question { font-size:0.95rem; font-weight:700; color:var(--text); line-height:1.7; margin-bottom:16px; }
+.quiz-options { display:flex; flex-direction:column; gap:10px; }
+.quiz-opt {
+  background:var(--bg2);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-align:left;
+  font-family:'Nunito',sans-serif;
+  color:var(--text);
+}
+.quiz-opt:hover:not(:disabled) { border-color:var(--green-light); background:var(--green-pale); }
+.quiz-opt.correct { border-color:var(--green-main); background:#d4edda; color:#1a5c38; }
+.quiz-opt.wrong { border-color:#e53935; background:#fce4ec; color:#880e4f; }
+.quiz-opt:disabled { cursor:not-allowed; }
+.dark-mode .quiz-opt.correct { background:#1c3a24; }
+.dark-mode .quiz-opt.wrong { background:#3a1024; }
+
+/* GAME RESULT */
+.game-result { text-align:center; padding:30px 20px; }
+.result-icon { font-size:4rem; margin-bottom:16px; animation:resultBounce 0.5s ease; }
+@keyframes resultBounce { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.game-result h3 { font-size:1.4rem; font-weight:800; color:var(--green-dark); margin-bottom:10px; }
+.game-result p { font-size:0.9rem; color:var(--text2); margin-bottom:8px; }
+.game-result strong { color:var(--green-main); }
+.big-score { font-size:2rem; color:var(--gold) !important; }
+.game-result .btn-primary, .game-result .btn-outline, .game-result .btn-gold {
+  display:block;
+  width:100%;
+  margin-top:12px;
+}
+#g1XPEarned, #g2XPEarned, #g3XPEarned, #quizXPEarned {
+  font-weight:700;
+  color:var(--gold);
+  font-size:0.95rem;
+}
+
+/* ===== LEADERBOARD ===== */
+.leaderboard-header { text-align:center; margin-bottom:20px; color:var(--text2); font-size:0.88rem; }
+.leaderboard-list { display:flex; flex-direction:column; gap:10px; }
+.lb-item {
+  background:var(--card-bg);
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:var(--shadow);
+  transition:all 0.2s;
+}
+.lb-item:hover { transform:translateY(-2px); }
+.lb-rank { font-size:1.4rem; flex-shrink:0; width:36px; text-align:center; }
+.lb-info { flex:1; }
+.lb-name { font-size:0.95rem; font-weight:800; color:var(--text); }
+.lb-sub { font-size:0.75rem; color:var(--text3); margin-top:2px; }
+.lb-xp { font-size:1.1rem; font-weight:900; color:var(--gold); }
+.lb-item.me { border-color:var(--gold); background:linear-gradient(135deg,#fff9e6,var(--card-bg)); }
+.dark-mode .lb-item.me { background:linear-gradient(135deg,#2a2000,var(--card-bg)); }
+.empty-lb { text-align:center; color:var(--text3); font-size:0.9rem; padding:40px; }
+
+/* ===== CERTIFICATE ===== */
+.cert-area { display:flex; flex-direction:column; align-items:center; gap:20px; }
+.certificate-box {
+  background:#fff;
+  border:3px solid var(--gold);
+  border-radius:20px;
+  padding:32px 28px;
+  max-width:520px;
+  width:100%;
+  box-shadow: 0 8px 40px rgba(212,160,23,0.2), inset 0 0 60px rgba(212,160,23,0.05);
+  position:relative;
+  overflow:hidden;
+}
+.certificate-box::before {
+  content:'';
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(212,160,23,0.3);
+  border-radius:14px;
+  pointer-events:none;
+}
+.cert-header { text-align:center; margin-bottom:24px; padding-bottom:20px; border-bottom:2px solid rgba(212,160,23,0.3); }
+.cert-logo { font-size:3rem; color:var(--gold); margin-bottom:8px; }
+.cert-header h2 { font-family:'Amiri',serif; font-size:1.3rem; font-weight:700; color:#1a5c38; letter-spacing:2px; }
+.cert-subtitle { font-size:0.8rem; color:#7a9a7a; margin-top:4px; }
+.cert-body { text-align:center; margin-bottom:20px; }
+.cert-given { font-size:0.85rem; color:#7a9a7a; margin-bottom:4px; }
+.cert-name { font-family:'Amiri',serif; font-size:2rem; font-weight:700; color:#1a5c38; margin-bottom:12px; }
+.cert-desc { font-size:0.85rem; color:#555; margin-bottom:6px; }
+.cert-topic { font-size:0.9rem; color:#1a5c38; margin-bottom:20px; }
+.cert-score-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+.cert-stat { display:flex; flex-direction:column; align-items:center; background:#f0f7f0; border-radius:10px; padding:12px; }
+.cert-stat-val { font-size:1.5rem; font-weight:900; color:#1a5c38; }
+.cert-stat-lbl { font-size:0.7rem; color:#7a9a7a; text-transform:uppercase; letter-spacing:0.5px; }
+.cert-badge-row { display:flex; justify-content:center; gap:10px; font-size:1.6rem; margin-bottom:12px; }
+.cert-footer { display:flex; justify-content:space-between; align-items:center; padding-top:16px; border-top:1px solid rgba(212,160,23,0.3); }
+.cert-date { font-size:0.78rem; color:#999; }
+.cert-seal { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#1a2e1a; padding:6px 16px; border-radius:20px; font-size:0.78rem; font-weight:800; }
+.cert-actions { display:flex; flex-direction:column; gap:10px; width:100%; max-width:520px; }
+.cert-actions .btn-primary, .cert-actions .btn-outline { border-radius:50px; width:100%; padding:14px; font-size:0.95rem; }
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+.modal-overlay.hidden { display:none; }
+.modal-box {
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  max-width:400px;
+  width:90%;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-box h2 { font-size:1.3rem; font-weight:800; color:var(--green-dark); margin-bottom:8px; }
+.modal-box p { font-size:0.88rem; color:var(--text2); margin-bottom:16px; }
+.modal-box input {
+  width:100%;
+  padding:12px 16px;
+  border:2px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-size:1rem;
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  margin-bottom:16px;
+  transition:border 0.2s;
+}
+.modal-box input:focus { outline:none; border-color:var(--green-main); }
+.modal-buttons { display:flex; flex-direction:column; gap:10px; }
+.modal-buttons .btn-primary { color:#fff; }
+
+/* ===== POPUPS ===== */
+.popup-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+.popup-overlay.hidden { display:none; }
+.popup-box {
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  max-width:360px;
+  width:88%;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  animation:popupIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes popupIn { from{transform:scale(0.5) rotate(-5deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+.popup-icon { font-size:4rem; margin-bottom:12px; animation:iconSpin 0.5s ease; }
+@keyframes iconSpin { from{transform:rotateY(90deg)} to{transform:rotateY(0)} }
+.levelup-box { border:3px solid var(--green-main); }
+.levelup-box h2 { font-size:1.6rem; font-weight:900; color:var(--green-main); }
+.levelup-box h3 { font-size:1.1rem; color:var(--gold); font-weight:700; margin:8px 0 16px; }
+.badge-box { border:3px solid var(--gold); }
+.badge-box h2 { font-size:1.4rem; font-weight:900; color:var(--gold); }
+.badge-box h3 { font-size:1rem; color:var(--text); margin:8px 0 6px; }
+.badge-box p { font-size:0.85rem; color:var(--text2); margin-bottom:16px; }
+.master-box { border:3px solid var(--gold); background:linear-gradient(135deg,#fff9e6,var(--card-bg)); }
+.dark-mode .master-box { background:linear-gradient(135deg,#2a2000,var(--card-bg)); }
+.master-box h2 { font-size:1.4rem; font-weight:900; color:var(--gold); }
+.master-box h3 { font-size:0.9rem; color:var(--text2); margin:6px 0 4px; }
+.master-title { font-family:'Amiri',serif; font-size:1.4rem; font-weight:700; color:var(--green-dark); margin-bottom:8px; }
+.master-box p { font-size:0.85rem; color:var(--text2); margin-bottom:16px; }
+.master-box .btn-gold, .master-box .btn-outline { display:block; width:100%; margin-top:10px; }
+
+/* ===== TOAST ===== */
+.toast {
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--green-dark);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:50px;
+  font-size:0.88rem;
+  font-weight:700;
+  z-index:3000;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  transition:opacity 0.4s;
+  white-space:nowrap;
+}
+.toast.hidden { opacity:0; pointer-events:none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--green-light); border-radius:3px; }
+
+/* ===== PRINT ===== */
+@media print {
+  body > *:not(#screen-certificate) { display:none !important; }
+  #screen-certificate { display:block !important; }
+  .top-bar, .cert-actions, .dark-toggle { display:none !important; }
+  .certificate-box { box-shadow:none; border:3px solid #d4a017; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .game-title { font-size:1.7rem; }
+  .stats-row { gap:8px; }
+  .stat-val { font-size:1.3rem; }
+  .games-grid { grid-template-columns:1fr 1fr; gap:8px; }
+  .badges-grid { grid-template-columns:1fr 1fr; }
+  .top-bar h2 { font-size:0.9rem; }
+  .arabic { font-size:1.1rem; }
+  .cert-name { font-size:1.5rem; }
+  .cert-score-row { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .hewan-row { font-size:0.72rem; }
+}
+</style>
+<body class="light-mode">
+<button class="dark-toggle-global" onclick="toggleDarkMode()" id="darkToggleGlobal" title="Toggle Dark Mode">🌙</button>
+
+<!-- ===== SCREEN: SPLASH / BERANDA ===== -->
+<div id="screen-home" class="screen active">
+  <div class="bg-pattern"></div>
+  <div class="home-container">
+    <div class="logo-area">
+      <div class="logo-icon">☪</div>
+      <h1 class="game-title">Petualangan Fiqih</h1>
+      <p class="game-subtitle">Penyembelihan · Akikah · Kurban</p>
+    </div>
+    <div class="home-desc">
+      <p>Jelajahi ilmu fiqih ibadah dengan cara yang menyenangkan! Kumpulkan XP, raih badge, dan buktikan dirimu sebagai <strong>Master Fiqih Ibadah</strong>.</p>
+    </div>
+    <div class="tp-box">
+      <div class="tp-box-title">🎯 Tujuan Pembelajaran</div>
+      <ul>
+        <li>Menjelaskan ketentuan kurban dan ketentuan akikah dengan benar</li>
+        <li>Meyakini bahwa ibadah kurban dan akikah merupakan perintah agama Islam</li>
+      </ul>
+    </div>
+    <div class="player-preview" id="playerPreview">
+      <div class="preview-info">
+        <span id="previewName">Tamu</span>
+        <span id="previewLevel">Santri Pemula</span>
+      </div>
+      <div class="preview-xp">
+        <span id="previewXP">0 XP</span>
+        <div class="xp-bar-mini"><div id="previewXPFill" class="xp-fill-mini"></div></div>
+      </div>
+    </div>
+    <div class="home-buttons">
+      <button class="btn-primary" onclick="openNameModal()">🚀 Mulai Belajar</button>
+      <button class="btn-secondary" onclick="showScreen('screen-leaderboard')">🏆 Lihat Peringkat</button>
+      <button class="btn-outline" onclick="showScreen('screen-guide')">📖 Petunjuk Permainan</button>
+    </div>
+    <div class="home-progress">
+      <p>Progress Materi</p>
+      <div class="progress-bar-full">
+        <div id="homeProgressFill" class="progress-fill"></div>
+        <span id="homeProgressText">0%</span>
+      </div>
+    </div>
+    <button class="dark-toggle" onclick="toggleDarkMode()" id="darkToggleBtn" title="Toggle Dark Mode">🌙</button>
+  </div>
+</div>
+
+<!-- ===== MODAL: NAMA SISWA ===== -->
+<div id="modalName" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2>Siapa Namamu?</h2>
+    <p>Masukkan namamu untuk memulai petualangan!</p>
+    <input type="text" id="inputName" placeholder="Nama Lengkap..." maxlength="30"/>
+    <div class="modal-buttons">
+      <button class="btn-primary" onclick="startGame()">Mulai! 🎉</button>
+      <button class="btn-outline" onclick="closeModal('modalName')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: GUIDE ===== -->
+<div id="screen-guide" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-home')">← Kembali</button>
+    <h2>Petunjuk Permainan</h2>
+    <div></div>
+  </div>
+  <div class="content-area">
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="guide-icon">📚</div>
+        <h3>Baca Materi</h3>
+        <p>Baca tiap level materi untuk mendapat <strong>+10 XP</strong> per topik.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">🎮</div>
+        <h3>Mini Game</h3>
+        <p>Mainkan 3 mini game seru: Benar/Salah, Drag & Drop, dan Tebak Dalil.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">📝</div>
+        <h3>Kuis Akhir</h3>
+        <p>Selesaikan 20 soal pilihan ganda. Nilai ≥ 80? Raih sertifikat digital!</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">⭐</div>
+        <h3>Sistem XP</h3>
+        <p>Baca materi: +10 XP | Kuis benar: +10 XP | Selesai level: +50 XP</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">🏅</div>
+        <h3>Badge</h3>
+        <p>Kumpulkan badge 🥉🥈🥇🏆 dengan menyelesaikan setiap level materi.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-icon">📊</div>
+        <h3>Leaderboard</h3>
+        <p>Persaingan antar siswa tersimpan di browser. Siapa yang paling tinggi XP-nya?</p>
+      </div>
+    </div>
+    <div class="xp-table">
+      <h3>Tabel Level Pemain</h3>
+      <table>
+        <thead><tr><th>Level</th><th>Gelar</th><th>XP Dibutuhkan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Santri Pemula</td><td>0 XP</td></tr>
+          <tr><td>2</td><td>Penuntut Ilmu</td><td>100 XP</td></tr>
+          <tr><td>3</td><td>Ahli Fikih Muda</td><td>250 XP</td></tr>
+          <tr><td>4</td><td>Sahabat Rasul</td><td>500 XP</td></tr>
+          <tr><td>5</td><td>Cendekiawan Muslim</td><td>800 XP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: MENU MATERI ===== -->
+<div id="screen-menu" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-home')">← Beranda</button>
+    <h2>Menu Pembelajaran</h2>
+    <div class="hud">
+      <span id="hudXP">0 XP</span>
+      <span id="hudLevel">Santri Pemula</span>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="tp-banner">
+      <div class="tp-banner-title">🎯 Tujuan Pembelajaran</div>
+      <ul>
+        <li><span class="tp-num">1</span> Menjelaskan ketentuan kurban dan ketentuan akikah dengan benar</li>
+        <li><span class="tp-num">2</span> Meyakini bahwa ibadah kurban dan akikah merupakan perintah agama Islam</li>
+      </ul>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="statXP">0</div>
+        <div class="stat-lbl">Total XP</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statLevel">1</div>
+        <div class="stat-lbl">Level</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statBadge">0</div>
+        <div class="stat-lbl">Badge</div>
+      </div>
+    </div>
+    <div class="xp-bar-container">
+      <div class="xp-bar"><div id="menuXPFill" class="xp-fill"></div></div>
+      <p id="menuXPText">0 / 100 XP ke level berikutnya</p>
+    </div>
+    <div class="level-cards">
+      <!-- Level 1 -->
+      <div class="level-card" id="card-level1" onclick="showScreen('screen-level1')">
+        <div class="level-badge-icon">🐑</div>
+        <div class="level-info">
+          <h3>Level 1</h3>
+          <h4>Penyembelihan Hewan</h4>
+          <p>Pengertian, dalil, dan ketentuan penyembelihan dalam Islam</p>
+          <div class="level-progress-bar"><div id="prog1" class="level-prog-fill"></div></div>
+        </div>
+        <div class="level-status" id="status1">🔓</div>
+      </div>
+      <!-- Level 2 -->
+      <div class="level-card" id="card-level2" onclick="showScreen('screen-level2')">
+        <div class="level-badge-icon">🍖</div>
+        <div class="level-info">
+          <h3>Level 2</h3>
+          <h4>Akikah</h4>
+          <p>Pengertian, hukum, ketentuan, dan hikmah akikah</p>
+          <div class="level-progress-bar"><div id="prog2" class="level-prog-fill"></div></div>
+        </div>
+        <div class="level-status" id="status2">🔓</div>
+      </div>
+      <!-- Level 3 -->
+      <div class="level-card" id="card-level3" onclick="showScreen('screen-level3')">
+        <div class="level-badge-icon">🐄</div>
+        <div class="level-info">
+          <h3>Level 3</h3>
+          <h4>Kurban</h4>
+          <p>Pengertian, dalil, ketentuan, dan hikmah kurban</p>
+          <div class="level-progress-bar"><div id="prog3" class="level-prog-fill"></div></div>
+        </div>
+        <div class="level-status" id="status3">🔓</div>
+      </div>
+    </div>
+    <!-- Mini Games & Kuis -->
+    <div class="games-section">
+      <h3>🎮 Mini Game & Kuis</h3>
+      <div class="games-grid">
+        <button class="game-btn" onclick="showScreen('screen-game1')">
+          <span class="game-icon">✅</span>
+          <span class="game-name">Benar atau Salah</span>
+          <span class="game-xp">+20 XP</span>
+        </button>
+        <button class="game-btn" onclick="showScreen('screen-game2')">
+          <span class="game-icon">🔀</span>
+          <span class="game-name">Drag & Drop</span>
+          <span class="game-xp">+20 XP</span>
+        </button>
+        <button class="game-btn" onclick="showScreen('screen-game3')">
+          <span class="game-icon">📖</span>
+          <span class="game-name">Tebak Dalil</span>
+          <span class="game-xp">+20 XP</span>
+        </button>
+        <button class="game-btn game-btn-quiz" onclick="showScreen('screen-quiz')">
+          <span class="game-icon">🎯</span>
+          <span class="game-name">Kuis Akhir</span>
+          <span class="game-xp">+200 XP</span>
+        </button>
+      </div>
+    </div>
+    <!-- Badges -->
+    <div class="badges-section">
+      <h3>🏅 Badge Koleksi</h3>
+      <div class="badges-grid" id="badgesDisplay"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: LEVEL 1 - PENYEMBELIHAN ===== -->
+<div id="screen-level1" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>🐑 Level 1: Penyembelihan</h2>
+    <div></div>
+  </div>
+  <div class="content-area materi-area">
+    <div class="materi-card" data-topic="penyembelihan-1" onclick="readTopic(this)">
+      <h3>📌 Pengertian Penyembelihan</h3>
+      <div class="materi-content">
+        <p><strong>Penyembelihan (Dzabh/Nahr)</strong> adalah memutuskan saluran pernapasan (tenggorokan), saluran makanan (kerongkongan), dan dua urat nadi di leher hewan dengan alat tajam yang bersih, dengan menyebut nama Allah, bertujuan untuk menghalalkan dagingnya.</p>
+        <div class="info-box">
+          <p>🔑 Penyembelihan dalam bahasa Arab disebut <strong>Az-Zakat</strong> yang artinya mensucikan/menghalalkan daging hewan.</p>
+        </div>
+        <h4>Jenis Penyembelihan:</h4>
+        <ul>
+          <li><strong>Dzabhu</strong> – Menyembelih hewan dari bagian leher (kambing, ayam, dll)</li>
+          <li><strong>Nahru</strong> – Menyembelih hewan dari bagian dada (unta)</li>
+          <li><strong>'Aqru</strong> – Menyembelih hewan di bagian mana saja jika tidak memungkinkan (darurat)</li>
+        </ul>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="penyembelihan-2" onclick="readTopic(this)">
+      <h3>📜 Dalil Penyembelihan</h3>
+      <div class="materi-content">
+        <div class="ayat-box">
+          <p class="arabic">وَلَا تَأْكُلُوا مِمَّا لَمْ يُذْكَرِ اسْمُ اللَّهِ عَلَيْهِ وَإِنَّهُ لَفِسْقٌ</p>
+          <p class="terjemah"><em>"Dan janganlah kamu memakan dari apa yang tidak disebut nama Allah atasnya, sungguh itu adalah kefasikan."</em></p>
+          <p class="sumber">— Q.S. Al-An'am: 121</p>
+        </div>
+        <p>Ayat ini menegaskan bahwa <strong>menyebut nama Allah (Basmalah) wajib</strong> saat menyembelih hewan. Daging hewan yang tidak disembelih dengan menyebut nama Allah hukumnya haram dimakan.</p>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="penyembelihan-3" onclick="readTopic(this)">
+      <h3>⚙️ Ketentuan Penyembelihan</h3>
+      <div class="materi-content">
+        <h4>Syarat Orang yang Menyembelih:</h4>
+        <ul>
+          <li>Muslim atau Ahli Kitab (Yahudi/Nasrani)</li>
+          <li>Berakal sehat (tidak gila)</li>
+          <li>Mumayiz (sudah dapat membedakan baik-buruk)</li>
+        </ul>
+        <h4>Syarat Alat Penyembelihan:</h4>
+        <ul>
+          <li>Tajam dan dapat memotong dengan cepat</li>
+          <li>Bukan terbuat dari tulang, kuku, atau gigi</li>
+          <li>Dapat berupa pisau, pedang, bambu, kaca, dll</li>
+        </ul>
+        <h4>Syarat Hewan yang Disembelih:</h4>
+        <ul>
+          <li>Hewan yang halal dimakan</li>
+          <li>Masih hidup saat disembelih</li>
+          <li>Dipastikan bukan hewan yang diharamkan</li>
+        </ul>
+        <h4>Sunah Penyembelihan:</h4>
+        <ul>
+          <li>Menghadapkan hewan ke arah kiblat</li>
+          <li>Menggunakan pisau yang sangat tajam</li>
+          <li>Tidak menyiksa hewan (mempercepat kematiannya)</li>
+          <li>Membaca salawat setelah basmalah</li>
+          <li>Tidak menyembelih di depan hewan lain</li>
+        </ul>
+        <div class="info-box warning">
+          <p>⚠️ <strong>Yang membatalkan:</strong> Menyembelih tanpa basmalah (sengaja), menyembelih dengan gigi/kuku/tulang, dan menyembelih untuk selain Allah.</p>
+        </div>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="penyembelihan-4" onclick="readTopic(this)">
+      <h3>🏭 Tata Cara Penyembelihan Tradisional & Mekanik</h3>
+      <div class="materi-content">
+        <h4>Penyembelihan Tradisional:</h4>
+        <ol>
+          <li>Siapkan pisau yang sangat tajam</li>
+          <li>Baringkan hewan dan hadapkan ke kiblat</li>
+          <li>Baca basmalah: "Bismillahi Allahu Akbar"</li>
+          <li>Sembelih dengan cepat memutus tenggorokan, kerongkongan, dan dua urat nadi</li>
+          <li>Tunggu hingga hewan benar-benar mati</li>
+        </ol>
+        <h4>Penyembelihan Mekanik (Modern):</h4>
+        <p>Diperbolehkan dengan syarat:</p>
+        <ul>
+          <li>Operator harus Muslim</li>
+          <li>Basmalah dibaca di awal proses (atau setiap kali hewan disembelih)</li>
+          <li>Alat harus tajam dan tidak menyiksa</li>
+          <li>Hewan harus masih hidup saat diproses</li>
+        </ul>
+        <h4>Manfaat Penyembelihan yang Benar:</h4>
+        <ul>
+          <li>Daging menjadi halal dan berkah</li>
+          <li>Darah keluar maksimal sehingga daging lebih higienis</li>
+          <li>Hewan tidak tersiksa berkepanjangan</li>
+          <li>Menjaga kesehatan konsumen</li>
+        </ul>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="complete-level-btn" id="completeLevel1Btn" onclick="completeLevel(1)">
+      ✅ Selesaikan Level 1 (+50 XP)
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: LEVEL 2 - AKIKAH ===== -->
+<div id="screen-level2" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>🍖 Level 2: Akikah</h2>
+    <div></div>
+  </div>
+  <div class="content-area materi-area">
+    <div class="materi-card" data-topic="akikah-1" onclick="readTopic(this)">
+      <h3>📌 Pengertian Akikah</h3>
+      <div class="materi-content">
+        <p><strong>Akikah</strong> secara bahasa artinya "memotong." Secara istilah, akikah adalah <strong>penyembelihan hewan ternak sebagai bentuk rasa syukur kepada Allah atas kelahiran seorang anak</strong>, dilaksanakan pada hari ketujuh setelah kelahiran.</p>
+        <div class="info-box">
+          <p>💡 Akikah berasal dari kata <strong>عَقَّ</strong> (aqqa) yang berarti memotong. Akikah juga disebut sebagai bentuk <em>taqarrub</em> (mendekatkan diri) kepada Allah.</p>
+        </div>
+        <p>Akikah dilaksanakan pada <strong>hari ke-7</strong> setelah kelahiran. Jika tidak mampu, boleh hari ke-14 atau ke-21. Pada hari itu pula bayi dicukur rambutnya dan diberi nama yang baik.</p>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="akikah-2" onclick="readTopic(this)">
+      <h3>⚖️ Hukum Akikah</h3>
+      <div class="materi-content">
+        <div class="hadis-box">
+          <p class="arabic">كُلُّ غُلَامٍ رَهِينٌ بِعَقِيقَتِهِ تُذْبَحُ عَنْهُ يَوْمَ السَّابِعِ وَيُحْلَقُ وَيُسَمَّى</p>
+          <p class="terjemah"><em>"Setiap anak tergadai dengan akikahnya, disembelih (hewan) untuknya pada hari ketujuh, dicukur rambutnya dan diberi nama."</em></p>
+          <p class="sumber">— H.R. Abu Dawud, Tirmidzi, dan Nasa'i</p>
+        </div>
+        <h4>Hukum Akikah: <span class="hukum-badge">Sunah Muakkad</span></h4>
+        <p>Sunah Muakkad artinya sunah yang sangat dianjurkan, mendekati wajib. Meninggalkannya tanpa alasan adalah makruh.</p>
+        <ul>
+          <li>Hukumnya sunah bagi orang tua yang mampu</li>
+          <li>Disunahkan bagi laki-laki 2 ekor kambing, perempuan 1 ekor</li>
+          <li>Jika tidak mampu 2 ekor, boleh 1 ekor untuk anak laki-laki</li>
+        </ul>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="akikah-3" onclick="readTopic(this)">
+      <h3>📋 Ketentuan Akikah</h3>
+      <div class="materi-content">
+        <h4>Ketentuan Hewan Akikah:</h4>
+        <div class="comparison-table">
+          <div class="comp-item male">
+            <div class="comp-header">👦 Anak Laki-laki</div>
+            <div class="comp-body">2 ekor kambing (atau domba)</div>
+          </div>
+          <div class="comp-item female">
+            <div class="comp-header">👧 Anak Perempuan</div>
+            <div class="comp-body">1 ekor kambing (atau domba)</div>
+          </div>
+        </div>
+        <h4>Syarat Hewan:</h4>
+        <ul>
+          <li>Kambing atau domba (tidak boleh sapi/unta untuk akikah)</li>
+          <li>Tidak cacat (buta, pincang, sangat kurus, sakit parah)</li>
+          <li>Sudah cukup umur: kambing minimal 1 tahun, domba minimal 6 bulan</li>
+        </ul>
+        <h4>Waktu Pelaksanaan:</h4>
+        <ul>
+          <li>Hari ke-7 (paling utama)</li>
+          <li>Hari ke-14 (jika belum bisa)</li>
+          <li>Hari ke-21 (jika belum bisa)</li>
+          <li>Boleh di hari lain jika kondisi tidak memungkinkan</li>
+        </ul>
+        <h4>Pembagian Daging Akikah:</h4>
+        <ul>
+          <li>Boleh dimakan oleh keluarga sendiri</li>
+          <li>Diberikan kepada tetangga dan kerabat</li>
+          <li>Disedekahkan kepada fakir miskin</li>
+          <li>Boleh dimasak atau mentah-mentah</li>
+          <li><strong>Tidak boleh</strong> dijual atau ditukar</li>
+        </ul>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="akikah-4" onclick="readTopic(this)">
+      <h3>✨ Hikmah Akikah</h3>
+      <div class="materi-content">
+        <div class="hikmah-list">
+          <div class="hikmah-item">
+            <span class="hikmah-num">1</span>
+            <p><strong>Wujud syukur kepada Allah</strong> atas karunia kelahiran anak yang sehat</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">2</span>
+            <p><strong>Memperkenalkan anak</strong> kepada masyarakat dan lingkungan sekitar</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">3</span>
+            <p><strong>Menebus/menggadaikan anak</strong> sebagai tanda tanggung jawab orang tua</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">4</span>
+            <p><strong>Menghidupkan sunah Nabi</strong> Muhammad ﷺ dan para sahabat</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">5</span>
+            <p><strong>Mempererat silaturahmi</strong> dengan berbagi makanan kepada sesama</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">6</span>
+            <p><strong>Mendoakan kebaikan</strong> bagi si anak agar tumbuh menjadi anak yang saleh/salehah</p>
+          </div>
+        </div>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="complete-level-btn" id="completeLevel2Btn" onclick="completeLevel(2)">
+      ✅ Selesaikan Level 2 (+50 XP)
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: LEVEL 3 - KURBAN ===== -->
+<div id="screen-level3" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>🐄 Level 3: Kurban</h2>
+    <div></div>
+  </div>
+  <div class="content-area materi-area">
+    <div class="materi-card" data-topic="kurban-1" onclick="readTopic(this)">
+      <h3>📌 Pengertian Kurban</h3>
+      <div class="materi-content">
+        <p><strong>Kurban (Udhiyah)</strong> adalah <strong>menyembelih hewan ternak tertentu pada Hari Raya Iduladha (10 Dzulhijjah) dan hari Tasyrik (11, 12, 13 Dzulhijjah)</strong> sebagai bentuk ibadah dan pendekatan diri kepada Allah SWT.</p>
+        <div class="info-box">
+          <p>🌟 Kata <strong>"Kurban"</strong> berasal dari bahasa Arab <strong>قُرْبَان</strong> (Qurban/Qurbah) yang berarti "dekat" atau "mendekatkan diri kepada Allah."</p>
+        </div>
+        <p>Sejarah kurban berawal dari perintah Allah kepada Nabi Ibrahim a.s. untuk menyembelih putranya Ismail a.s., yang kemudian diganti oleh Allah dengan seekor domba/kibas yang besar.</p>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="kurban-2" onclick="readTopic(this)">
+      <h3>📜 Dalil Kurban</h3>
+      <div class="materi-content">
+        <div class="ayat-box">
+          <p class="arabic">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾</p>
+          <p class="terjemah"><em>"Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak (1). Maka laksanakanlah salat karena Tuhanmu dan berkurbanlah (2). Sesungguhnya orang-orang yang membenci kamu, dialah yang terputus (dari rahmat Allah) (3)."</em></p>
+          <p class="sumber">— Q.S. Al-Kautsar: 1-3</p>
+        </div>
+        <p>Ayat ini memerintahkan umat Muslim untuk mendirikan salat dan berkurban sebagai bentuk syukur atas segala nikmat Allah. Ibadah kurban adalah salah satu syiar Islam yang agung.</p>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="kurban-3" onclick="readTopic(this)">
+      <h3>📋 Ketentuan Kurban</h3>
+      <div class="materi-content">
+        <h4>Hukum Kurban:</h4>
+        <div class="info-box">
+          <p>⚖️ Hukum kurban adalah <strong>Sunah Muakkad</strong> bagi Muslim yang mampu (ada juga ulama yang mewajibkan bagi yang mampu).</p>
+        </div>
+        <h4>Waktu Kurban:</h4>
+        <ul>
+          <li>10 Dzulhijjah (Hari Raya Iduladha) setelah salat Id</li>
+          <li>11 Dzulhijjah (Hari Tasyrik I)</li>
+          <li>12 Dzulhijjah (Hari Tasyrik II)</li>
+          <li>13 Dzulhijjah (Hari Tasyrik III)</li>
+        </ul>
+        <h4>Jenis & Umur Hewan Kurban:</h4>
+        <div class="hewan-table">
+          <div class="hewan-row header">
+            <span>Hewan</span><span>Min. Umur</span><span>Jumlah Orang</span>
+          </div>
+          <div class="hewan-row">
+            <span>🐑 Kambing/Domba</span><span>1 tahun (domba 6 bln)</span><span>1 orang</span>
+          </div>
+          <div class="hewan-row">
+            <span>🐄 Sapi/Kerbau</span><span>2 tahun</span><span>7 orang</span>
+          </div>
+          <div class="hewan-row">
+            <span>🐪 Unta</span><span>5 tahun</span><span>7 orang</span>
+          </div>
+        </div>
+        <h4>Syarat Hewan Kurban:</h4>
+        <ul>
+          <li>Tidak buta salah satu atau kedua matanya</li>
+          <li>Tidak pincang yang jelas</li>
+          <li>Tidak sakit yang jelas</li>
+          <li>Tidak sangat kurus hingga tak bersumsum</li>
+          <li>Tidak putus sebagian besar telinga/ekornya</li>
+        </ul>
+        <h4>Pembagian Daging Kurban:</h4>
+        <ul>
+          <li>1/3 untuk dimakan sendiri dan keluarga</li>
+          <li>1/3 untuk dihadiahkan kepada kerabat</li>
+          <li>1/3 untuk disedekahkan kepada fakir miskin</li>
+        </ul>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="materi-card" data-topic="kurban-4" onclick="readTopic(this)">
+      <h3>✨ Hikmah Kurban</h3>
+      <div class="materi-content">
+        <div class="hikmah-list">
+          <div class="hikmah-item">
+            <span class="hikmah-num">1</span>
+            <p><strong>Mendekatkan diri kepada Allah</strong> dan meningkatkan ketakwaan</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">2</span>
+            <p><strong>Menghidupkan syiar Islam</strong> dan sunah Nabi Ibrahim a.s.</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">3</span>
+            <p><strong>Melatih keikhlasan</strong> dalam berkorban di jalan Allah</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">4</span>
+            <p><strong>Menumbuhkan rasa sosial</strong> dan kepedulian kepada sesama</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">5</span>
+            <p><strong>Pemerataan ekonomi</strong> karena daging dibagikan kepada yang membutuhkan</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">6</span>
+            <p><strong>Mempererat ukhuwah Islamiyah</strong> di antara sesama Muslim</p>
+          </div>
+          <div class="hikmah-item">
+            <span class="hikmah-num">7</span>
+            <p><strong>Meneladani ketaatan</strong> dan kepatuhan Nabi Ibrahim a.s. kepada Allah</p>
+          </div>
+        </div>
+      </div>
+      <div class="read-indicator">📖 Klik untuk membaca (+10 XP)</div>
+    </div>
+
+    <div class="complete-level-btn" id="completeLevel3Btn" onclick="completeLevel(3)">
+      ✅ Selesaikan Level 3 (+50 XP)
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: MINI GAME 1 - BENAR/SALAH ===== -->
+<div id="screen-game1" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>✅ Benar atau Salah</h2>
+    <div class="game-score-display">Skor: <span id="g1Score">0</span></div>
+  </div>
+  <div class="content-area game-area">
+    <div id="game1Container">
+      <div class="game-progress-bar">
+        <div id="g1ProgressFill" class="game-prog-fill"></div>
+      </div>
+      <p id="g1QuestionNum" class="question-num">Soal 1 dari 10</p>
+      <div class="bs-card">
+        <p id="g1Question" class="bs-question">Memuat pertanyaan...</p>
+      </div>
+      <div class="bs-buttons">
+        <button class="bs-btn true-btn" onclick="answerBS(true)">✅ BENAR</button>
+        <button class="bs-btn false-btn" onclick="answerBS(false)">❌ SALAH</button>
+      </div>
+      <div id="g1Feedback" class="feedback hidden"></div>
+    </div>
+    <div id="game1Result" class="game-result hidden">
+      <div class="result-icon">🎉</div>
+      <h3>Game Selesai!</h3>
+      <p>Skor kamu: <strong id="g1FinalScore">0</strong> / 10</p>
+      <p id="g1XPEarned">+0 XP diperoleh</p>
+      <button class="btn-primary" onclick="restartGame1()">🔄 Main Lagi</button>
+      <button class="btn-outline" onclick="showScreen('screen-menu')">← Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: MINI GAME 2 - DRAG & DROP ===== -->
+<div id="screen-game2" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>🔀 Susun Urutan</h2>
+    <div></div>
+  </div>
+  <div class="content-area game-area">
+    <div id="game2Container">
+      <p class="game-instruction">Susun urutan tata cara penyembelihan yang benar dengan menekan tombol ↑↓!</p>
+      <div id="dragList" class="drag-list"></div>
+      <button class="btn-primary" onclick="checkDragOrder()">✅ Cek Urutan</button>
+      <div id="g2Feedback" class="feedback hidden"></div>
+    </div>
+    <div id="game2Result" class="game-result hidden">
+      <div class="result-icon" id="g2Icon">🎉</div>
+      <h3 id="g2ResultTitle">Urutan Benar!</h3>
+      <p id="g2ResultMsg">Selamat, kamu berhasil!</p>
+      <p id="g2XPEarned"></p>
+      <button class="btn-primary" onclick="restartGame2()">🔄 Coba Lagi</button>
+      <button class="btn-outline" onclick="showScreen('screen-menu')">← Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: MINI GAME 3 - TEBAK DALIL ===== -->
+<div id="screen-game3" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>📖 Tebak Dalil</h2>
+    <div class="game-score-display">Skor: <span id="g3Score">0</span></div>
+  </div>
+  <div class="content-area game-area">
+    <div id="game3Container">
+      <p class="game-instruction">Cocokkan ayat/hadis dengan materinya yang tepat!</p>
+      <div class="dalil-game" id="dalilGame"></div>
+      <button class="btn-primary" onclick="checkDalilMatch()">✅ Cek Jawaban</button>
+      <div id="g3Feedback" class="feedback hidden"></div>
+    </div>
+    <div id="game3Result" class="game-result hidden">
+      <div class="result-icon">📖</div>
+      <h3>Tebak Dalil Selesai!</h3>
+      <p>Jawaban benar: <strong id="g3FinalScore">0</strong> / 5</p>
+      <p id="g3XPEarned"></p>
+      <button class="btn-primary" onclick="restartGame3()">🔄 Main Lagi</button>
+      <button class="btn-outline" onclick="showScreen('screen-menu')">← Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: KUIS AKHIR ===== -->
+<div id="screen-quiz" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="confirmExitQuiz()">← Keluar</button>
+    <h2>🎯 Kuis Akhir</h2>
+    <div class="game-score-display">Skor: <span id="quizScore">0</span></div>
+  </div>
+  <div class="content-area game-area">
+    <div id="quizContainer">
+      <div class="quiz-header">
+        <div class="game-progress-bar">
+          <div id="quizProgressFill" class="game-prog-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="quizNum">Soal 1/20</span>
+          <span id="quizTimer" class="quiz-timer">⏱ 30s</span>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <p id="quizQuestion" class="quiz-question">Memuat soal...</p>
+        <div id="quizOptions" class="quiz-options"></div>
+      </div>
+    </div>
+    <div id="quizResult" class="game-result hidden">
+      <div class="result-icon" id="quizResultIcon">🎯</div>
+      <h3>Kuis Selesai!</h3>
+      <p>Nilai kamu: <strong id="quizFinalScore" class="big-score">0</strong></p>
+      <p id="quizXPEarned"></p>
+      <p id="quizResultMsg"></p>
+      <div id="certBtn" class="hidden">
+        <button class="btn-gold" onclick="generateCertificate()">📄 Ambil Sertifikat</button>
+      </div>
+      <button class="btn-primary" onclick="restartQuiz()">🔄 Kuis Lagi</button>
+      <button class="btn-outline" onclick="showScreen('screen-menu')">← Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: LEADERBOARD ===== -->
+<div id="screen-leaderboard" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-home')">← Kembali</button>
+    <h2>🏆 Papan Peringkat</h2>
+    <div></div>
+  </div>
+  <div class="content-area">
+    <div class="leaderboard-header">
+      <p>Bersaing dengan teman-temanmu! Progress tersimpan di browser ini.</p>
+    </div>
+    <div id="leaderboardList" class="leaderboard-list">
+      <p class="empty-lb">Belum ada data. Mulai belajar dulu!</p>
+    </div>
+    <button class="btn-outline danger" onclick="clearLeaderboard()">🗑 Hapus Data Saya</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: SERTIFIKAT ===== -->
+<div id="screen-certificate" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="showScreen('screen-menu')">← Menu</button>
+    <h2>🎓 Sertifikat Digital</h2>
+    <div></div>
+  </div>
+  <div class="content-area cert-area">
+    <div id="certificateBox" class="certificate-box">
+      <div class="cert-header">
+        <div class="cert-logo">☪</div>
+        <h2>SERTIFIKAT KELULUSAN</h2>
+        <p class="cert-subtitle">Petualangan Fiqih – PAI MTs</p>
+      </div>
+      <div class="cert-body">
+        <p class="cert-given">Diberikan kepada:</p>
+        <h1 class="cert-name" id="certName">Nama Siswa</h1>
+        <p class="cert-desc">Telah berhasil menyelesaikan pembelajaran</p>
+        <p class="cert-topic"><strong>"Penyembelihan Hewan, Akikah, dan Kurban dalam Islam"</strong></p>
+        <div class="cert-score-row">
+          <div class="cert-stat">
+            <span class="cert-stat-val" id="certScore">100</span>
+            <span class="cert-stat-lbl">Nilai Akhir</span>
+          </div>
+          <div class="cert-stat">
+            <span class="cert-stat-val" id="certXP">0</span>
+            <span class="cert-stat-lbl">Total XP</span>
+          </div>
+          <div class="cert-stat">
+            <span class="cert-stat-val" id="certBadgeCount">0</span>
+            <span class="cert-stat-lbl">Badge</span>
+          </div>
+        </div>
+        <div class="cert-badge-row" id="certBadges"></div>
+      </div>
+      <div class="cert-footer">
+        <div class="cert-date" id="certDate">1 Januari 2025</div>
+        <div class="cert-seal">🏆 Master Fiqih Ibadah</div>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="btn-primary" onclick="printCertificate()">🖨️ Cetak / Save PDF</button>
+      <button class="btn-outline" onclick="showScreen('screen-menu')">← Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== POPUP: LEVEL UP ===== -->
+<div id="popupLevelUp" class="popup-overlay hidden">
+  <div class="popup-box levelup-box">
+    <div class="popup-icon">⬆️</div>
+    <h2>LEVEL UP!</h2>
+    <p>Selamat, kamu naik level!</p>
+    <h3 id="newLevelTitle">Penuntut Ilmu</h3>
+    <button class="btn-primary" onclick="closePopup('popupLevelUp')">Lanjutkan 🚀</button>
+  </div>
+</div>
+
+<!-- ===== POPUP: BADGE ===== -->
+<div id="popupBadge" class="popup-overlay hidden">
+  <div class="popup-box badge-box">
+    <div class="popup-icon" id="popupBadgeIcon">🥉</div>
+    <h2>BADGE BARU!</h2>
+    <h3 id="popupBadgeName">Ahli Penyembelihan</h3>
+    <p>Kamu telah meraih badge baru!</p>
+    <button class="btn-primary" onclick="closePopup('popupBadge')">Sip! 🎉</button>
+  </div>
+</div>
+
+<!-- ===== POPUP: MASTER ===== -->
+<div id="popupMaster" class="popup-overlay hidden">
+  <div class="popup-box master-box">
+    <div class="popup-icon">🏆</div>
+    <h2>SELAMAT!</h2>
+    <h3>Anda berhasil menjadi</h3>
+    <h1 class="master-title">"Master Fiqih Ibadah"</h1>
+    <p>Nilai kuis kamu ≥ 80! Luar biasa!</p>
+    <button class="btn-gold" onclick="closePopupAndCert()">📄 Ambil Sertifikat</button>
+    <button class="btn-outline" onclick="closePopup('popupMaster')">Tutup</button>
+  </div>
+</div>
+
+<!-- ===== CONFETTI ===== -->
+<canvas id="confettiCanvas" style="position:fixed;top:0;left:0;pointer-events:none;z-index:9999;"></canvas>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" class="toast hidden"></div>
+
+
+</body>
+<script>
+// ===== STATE =====
+let player = {
+  name: 'Tamu',
+  xp: 0,
+  level: 1,
+  badges: [],
+  readTopics: [],
+  completedLevels: [],
+  quizScore: 0,
+  gamesPlayed: []
+};
+
+const LEVELS = [
+  { xp: 0,   title: 'Santri Pemula' },
+  { xp: 100, title: 'Penuntut Ilmu' },
+  { xp: 250, title: 'Ahli Fikih Muda' },
+  { xp: 500, title: 'Sahabat Rasul' },
+  { xp: 800, title: 'Cendekiawan Muslim' }
+];
+
+const BADGES = [
+  { id: 'penyembelihan', icon: '🥉', name: 'Ahli Penyembelihan' },
+  { id: 'akikah',        icon: '🥈', name: 'Ahli Akikah' },
+  { id: 'kurban',        icon: '🥇', name: 'Ahli Kurban' },
+  { id: 'master',        icon: '🏆', name: 'Master Fiqih Ibadah' }
+];
+
+const TOPICS_PER_LEVEL = {
+  1: ['penyembelihan-1','penyembelihan-2','penyembelihan-3','penyembelihan-4'],
+  2: ['akikah-1','akikah-2','akikah-3','akikah-4'],
+  3: ['kurban-1','kurban-2','kurban-3','kurban-4']
+};
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  loadPlayer();
+  renderBadges();
+  updateUI();
+  initGame2();
+  initGame3();
+  setupDarkToggle();
+});
+
+function setupDarkToggle() {
+  const dark = localStorage.getItem('darkMode') === 'true';
+  if (dark) {
+    document.body.classList.add('dark-mode');
+    document.querySelectorAll('.dark-toggle, .dark-toggle-global').forEach(b => b.textContent = '☀️');
+  }
+}
+
+// ===== SCREENS =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.add('active');
+    el.scrollTop = 0;
+    window.scrollTo(0,0);
+  }
+  if (id === 'screen-menu') updateMenuUI();
+  if (id === 'screen-leaderboard') renderLeaderboard();
+  if (id === 'screen-game1') startGame1();
+  if (id === 'screen-game2') resetGame2();
+  if (id === 'screen-game3') resetGame3();
+  if (id === 'screen-quiz') startQuiz();
+}
+
+// ===== MODAL =====
+function openNameModal() {
+  if (player.name && player.name !== 'Tamu') {
+    showScreen('screen-menu');
+    return;
+  }
+  document.getElementById('modalName').classList.remove('hidden');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+function startGame() {
+  const n = document.getElementById('inputName').value.trim();
+  if (!n) { showToast('⚠️ Masukkan namamu dulu!'); return; }
+  player.name = n;
+  savePlayer();
+  closeModal('modalName');
+  updateHomePreview();
+  showScreen('screen-menu');
+}
+
+// ===== DARK MODE =====
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const d = document.body.classList.contains('dark-mode');
+  localStorage.setItem('darkMode', d);
+  document.querySelectorAll('.dark-toggle, .dark-toggle-global').forEach(b => b.textContent = d ? '☀️' : '🌙');
+}
+
+// ===== XP & LEVELING =====
+function addXP(amount) {
+  const oldLevel = getCurrentLevel();
+  player.xp += amount;
+  const newLevel = getCurrentLevel();
+  savePlayer();
+  updateUI();
+  showToast(`+${amount} XP! 🌟`);
+  if (newLevel > oldLevel) {
+    player.level = newLevel;
+    savePlayer();
+    setTimeout(() => showLevelUp(LEVELS[newLevel-1].title), 600);
+    playSound('levelup');
+  }
+}
+
+function getCurrentLevel() {
+  let lv = 1;
+  for (let i = LEVELS.length-1; i >= 0; i--) {
+    if (player.xp >= LEVELS[i].xp) { lv = i+1; break; }
+  }
+  return Math.min(lv, LEVELS.length);
+}
+
+function getLevelTitle(lv) {
+  return LEVELS[Math.min(lv-1, LEVELS.length-1)].title;
+}
+
+function getXPForNextLevel(lv) {
+  if (lv >= LEVELS.length) return LEVELS[LEVELS.length-1].xp;
+  return LEVELS[lv].xp;
+}
+
+function getXPForCurrentLevel(lv) {
+  return LEVELS[Math.max(lv-2, 0)].xp;
+}
+
+// ===== UPDATE UI =====
+function updateUI() {
+  const lv = getCurrentLevel();
+  player.level = lv;
+  updateHomePreview();
+  updateHUD();
+  updateMenuUI();
+}
+
+function updateHomePreview() {
+  const lv = getCurrentLevel();
+  document.getElementById('previewName').textContent = player.name;
+  document.getElementById('previewLevel').textContent = getLevelTitle(lv);
+  document.getElementById('previewXP').textContent = player.xp + ' XP';
+  const nextXP = getXPForNextLevel(lv);
+  const curXP  = getXPForCurrentLevel(lv);
+  const pct = lv >= LEVELS.length ? 100 : Math.round(((player.xp - curXP) / (nextXP - curXP)) * 100);
+  document.getElementById('previewXPFill').style.width = pct + '%';
+
+  const totalTopics = 12;
+  const readPct = Math.round((player.readTopics.length / totalTopics) * 100);
+  document.getElementById('homeProgressFill').style.width = readPct + '%';
+  document.getElementById('homeProgressText').textContent = readPct + '%';
+}
+
+function updateHUD() {
+  const lv = getCurrentLevel();
+  document.getElementById('hudXP').textContent = player.xp + ' XP';
+  document.getElementById('hudLevel').textContent = getLevelTitle(lv);
+}
+
+function updateMenuUI() {
+  const lv = getCurrentLevel();
+  document.getElementById('statXP').textContent = player.xp;
+  document.getElementById('statLevel').textContent = lv;
+  document.getElementById('statBadge').textContent = player.badges.length;
+  document.getElementById('hudXP').textContent = player.xp + ' XP';
+  document.getElementById('hudLevel').textContent = getLevelTitle(lv);
+
+  const nextXP = getXPForNextLevel(lv);
+  const curXP  = getXPForCurrentLevel(lv);
+  const pct = lv >= LEVELS.length ? 100 : Math.round(((player.xp - curXP) / (nextXP - curXP)) * 100);
+  document.getElementById('menuXPFill').style.width = pct + '%';
+  document.getElementById('menuXPText').textContent =
+    lv >= LEVELS.length
+      ? 'Level Maksimal! ' + player.xp + ' XP'
+      : player.xp + ' / ' + nextXP + ' XP ke level berikutnya';
+
+  // Level progress bars
+  for (let i = 1; i <= 3; i++) {
+    const topics = TOPICS_PER_LEVEL[i];
+    const done = topics.filter(t => player.readTopics.includes(t)).length;
+    const pctL = Math.round((done / topics.length) * 100);
+    document.getElementById('prog'+i).style.width = pctL + '%';
+    document.getElementById('status'+i).textContent =
+      player.completedLevels.includes(i) ? '✅' :
+      done > 0 ? '📖' : '🔓';
+  }
+  renderBadges();
+}
+
+// ===== READ TOPIC =====
+function readTopic(card) {
+  const topic = card.dataset.topic;
+  card.classList.toggle('open');
+  if (card.classList.contains('open') && !player.readTopics.includes(topic)) {
+    player.readTopics.push(topic);
+    savePlayer();
+    addXP(10);
+    card.classList.add('read');
+    card.querySelector('.read-indicator').textContent = '✅ Sudah dibaca (+10 XP)';
+    playSound('correct');
+  }
+}
+
+// ===== COMPLETE LEVEL =====
+function completeLevel(lvNum) {
+  const topics = TOPICS_PER_LEVEL[lvNum];
+  const unread = topics.filter(t => !player.readTopics.includes(t));
+  if (unread.length > 0) {
+    showToast(`⚠️ Baca semua ${unread.length} topik dulu!`);
+    return;
+  }
+  if (player.completedLevels.includes(lvNum)) {
+    showToast('✅ Level ini sudah diselesaikan!');
+    return;
+  }
+  player.completedLevels.push(lvNum);
+  const badgeMap = {1:'penyembelihan',2:'akikah',3:'kurban'};
+  const badgeId = badgeMap[lvNum];
+  const badge = BADGES.find(b => b.id === badgeId);
+  if (!player.badges.includes(badgeId)) {
+    player.badges.push(badgeId);
+    setTimeout(() => showBadge(badge.icon, badge.name), 800);
+  }
+  addXP(50);
+  savePlayer();
+  playSound('levelup');
+  launchConfetti();
+  showToast('🎉 Level ' + lvNum + ' Selesai! +50 XP');
+
+  if (player.completedLevels.length === 3 && !player.badges.includes('master')) {
+    player.badges.push('master');
+    savePlayer();
+    setTimeout(() => showBadge('🏆','Master Fiqih Ibadah'), 2000);
+  }
+}
+
+// ===== BADGES =====
+function renderBadges() {
+  const container = document.getElementById('badgesDisplay');
+  if (!container) return;
+  container.innerHTML = BADGES.map(b => `
+    <div class="badge-item ${player.badges.includes(b.id)?'earned':''}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-name">${b.name}</div>
+    </div>
+  `).join('');
+}
+
+// ===== POPUPS =====
+function showLevelUp(title) {
+  document.getElementById('newLevelTitle').textContent = title;
+  document.getElementById('popupLevelUp').classList.remove('hidden');
+  launchConfetti();
+}
+function showBadge(icon, name) {
+  document.getElementById('popupBadgeIcon').textContent = icon;
+  document.getElementById('popupBadgeName').textContent = name;
+  document.getElementById('popupBadge').classList.remove('hidden');
+  launchConfetti();
+}
+function closePopup(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+function closePopupAndCert() {
+  closePopup('popupMaster');
+  generateCertificate();
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const pieces = [];
+  const colors = ['#2e8b57','#4caf76','#d4a017','#f5c842','#1a5c38','#ff9800','#e91e63'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -10,
+      w: Math.random() * 10 + 4,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 4 + 2,
+      vx: (Math.random() - 0.5) * 3,
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 8
+    });
+  }
+  let frame;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.y += p.vy; p.x += p.vx; p.rot += p.rotV;
+      if (p.y < canvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive) frame = requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  cancelAnimationFrame(frame);
+  draw();
+  setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 4000);
+}
+
+// ===== SOUNDS =====
+function playSound(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    if (type === 'correct') {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'wrong') {
+      osc.frequency.setValueAtTime(300, ctx.currentTime);
+      osc.frequency.setValueAtTime(200, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'levelup') {
+      const notes = [523,659,784,1047];
+      notes.forEach((f,i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.15, ctx.currentTime + i*0.12);
+        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i*0.12 + 0.2);
+        o.start(ctx.currentTime + i*0.12);
+        o.stop(ctx.currentTime + i*0.12 + 0.2);
+      });
+    }
+  } catch(e) {}
+}
+
+// ===================================================
+// ===== MINI GAME 1: BENAR ATAU SALAH =====
+// ===================================================
+const bsQuestions = [
+  { q: 'Penyembelihan boleh menggunakan gigi.', a: false, info: 'Penyembelihan TIDAK boleh menggunakan gigi, kuku, atau tulang. Harus dengan alat tajam.' },
+  { q: 'Penyembelihan harus menyebut nama Allah (Basmalah).', a: true, info: 'Wajib membaca Basmalah saat menyembelih sesuai Q.S. Al-An\'am: 121.' },
+  { q: 'Akikah untuk anak laki-laki adalah 2 ekor kambing.', a: true, info: 'Untuk anak laki-laki 2 ekor, untuk perempuan 1 ekor kambing.' },
+  { q: 'Kurban boleh dilaksanakan kapan saja sepanjang tahun.', a: false, info: 'Kurban hanya boleh pada 10-13 Dzulhijjah (Iduladha dan Hari Tasyrik).' },
+  { q: 'Hewan kurban boleh sapi yang berumur 1 tahun.', a: false, info: 'Sapi kurban minimal berumur 2 tahun, kambing minimal 1 tahun.' },
+  { q: 'Satu ekor sapi kurban dapat mewakili 7 orang.', a: true, info: 'Benar! Sapi, kerbau, dan unta dapat mewakili 7 orang dalam kurban.' },
+  { q: 'Daging akikah boleh dijual kembali.', a: false, info: 'Daging akikah TIDAK boleh dijual. Hanya boleh dimakan, diberikan, atau disedekahkan.' },
+  { q: 'Menghadapkan hewan ke arah kiblat saat menyembelih hukumnya sunah.', a: true, info: 'Benar, menghadap kiblat adalah sunah penyembelihan.' },
+  { q: 'Akikah dilaksanakan pada hari ke-40 setelah kelahiran.', a: false, info: 'Akikah disunahkan pada hari ke-7, ke-14, atau ke-21 setelah kelahiran.' },
+  { q: 'Dalil kurban terdapat dalam Q.S. Al-Kautsar.', a: true, info: 'Benar, Q.S. Al-Kautsar ayat 2 memerintahkan salat dan berkurban.' },
+  { q: 'Hewan kurban yang buta sebelah sah untuk dikurbankan.', a: false, info: 'Hewan yang buta salah satu matanya TIDAK sah untuk dikurbankan.' },
+  { q: 'Penyembelihan mekanik (modern) diperbolehkan dalam Islam.', a: true, info: 'Diperbolehkan dengan syarat operator Muslim dan membaca Basmalah.' }
+];
+
+let g1Index = 0, g1Score = 0, g1Answered = false;
+function startGame1() {
+  g1Index = 0; g1Score = 0; g1Answered = false;
+  document.getElementById('game1Result').classList.add('hidden');
+  document.getElementById('game1Container').style.display = 'block';
+  document.getElementById('g1Score').textContent = 0;
+  showBSQuestion();
+}
+function restartGame1() { startGame1(); }
+function showBSQuestion() {
+  if (g1Index >= bsQuestions.length) { endGame1(); return; }
+  const q = bsQuestions[g1Index];
+  document.getElementById('g1Question').textContent = q.q;
+  document.getElementById('g1QuestionNum').textContent = `Soal ${g1Index+1} dari ${bsQuestions.length}`;
+  document.getElementById('g1ProgressFill').style.width = ((g1Index/bsQuestions.length)*100) + '%';
+  const fb = document.getElementById('g1Feedback');
+  fb.className = 'feedback hidden';
+  fb.textContent = '';
+  g1Answered = false;
+}
+function answerBS(answer) {
+  if (g1Answered) return;
+  g1Answered = true;
+  const q = bsQuestions[g1Index];
+  const correct = answer === q.a;
+  const fb = document.getElementById('g1Feedback');
+  fb.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+  fb.textContent = (correct ? '✅ Benar! ' : '❌ Salah! ') + q.info;
+  if (correct) { g1Score++; document.getElementById('g1Score').textContent = g1Score; playSound('correct'); }
+  else playSound('wrong');
+  g1Index++;
+  setTimeout(showBSQuestion, 2000);
+}
+function endGame1() {
+  document.getElementById('game1Container').style.display = 'none';
+  document.getElementById('game1Result').classList.remove('hidden');
+  document.getElementById('g1FinalScore').textContent = g1Score;
+  const xp = g1Score * 2;
+  if (!player.gamesPlayed.includes('game1')) {
+    player.gamesPlayed.push('game1');
+    addXP(xp + 20);
+    document.getElementById('g1XPEarned').textContent = '+' + (xp+20) + ' XP diperoleh';
+  } else {
+    addXP(xp);
+    document.getElementById('g1XPEarned').textContent = '+' + xp + ' XP diperoleh';
+  }
+  savePlayer();
+  if (g1Score >= 10) launchConfetti();
+}
+
+// ===================================================
+// ===== MINI GAME 2: DRAG & DROP =====
+// ===================================================
+const correctOrder = [
+  'Menyiapkan pisau yang sangat tajam',
+  'Membaca basmalah: Bismillahi Allahu Akbar',
+  'Menghadapkan hewan ke arah kiblat',
+  'Menyembelih dengan cepat memutus tenggorokan',
+  'Menunggu hewan benar-benar mati'
+];
+
+let currentOrder = [];
+function initGame2() { resetGame2(); }
+function resetGame2() {
+  currentOrder = [...correctOrder].sort(() => Math.random() - 0.5);
+  document.getElementById('game2Result').classList.add('hidden');
+  document.getElementById('game2Container').style.display = 'block';
+  document.getElementById('g2Feedback').className = 'feedback hidden';
+  renderDragList();
+}
+function restartGame2() { resetGame2(); }
+function renderDragList() {
+  const list = document.getElementById('dragList');
+  list.innerHTML = currentOrder.map((item, i) => `
+    <div class="drag-item" data-index="${i}">
+      <span class="drag-num">${i+1}</span>
+      <span class="drag-text">${item}</span>
+      <div class="drag-move-btns">
+        <button onclick="moveItem(${i},-1)" ${i===0?'disabled':''}>↑</button>
+        <button onclick="moveItem(${i},1)" ${i===currentOrder.length-1?'disabled':''}>↓</button>
+      </div>
+    </div>
+  `).join('');
+}
+function moveItem(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= currentOrder.length) return;
+  [currentOrder[idx], currentOrder[newIdx]] = [currentOrder[newIdx], currentOrder[idx]];
+  renderDragList();
+}
+function checkDragOrder() {
+  const correct = currentOrder.every((item, i) => item === correctOrder[i]);
+  const fb = document.getElementById('g2Feedback');
+  if (correct) {
+    fb.className = 'feedback correct';
+    fb.textContent = '✅ Urutan BENAR! Luar biasa!';
+    document.getElementById('game2Container').style.display = 'none';
+    document.getElementById('game2Result').classList.remove('hidden');
+    document.getElementById('g2Icon').textContent = '🎉';
+    document.getElementById('g2ResultTitle').textContent = 'Urutan Benar!';
+    document.getElementById('g2ResultMsg').textContent = 'Kamu berhasil menyusun tata cara penyembelihan!';
+    const xp = player.gamesPlayed.includes('game2') ? 10 : 20;
+    if (!player.gamesPlayed.includes('game2')) player.gamesPlayed.push('game2');
+    addXP(xp); savePlayer();
+    document.getElementById('g2XPEarned').textContent = '+' + xp + ' XP diperoleh';
+    launchConfetti(); playSound('levelup');
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = '❌ Urutan belum tepat. Coba lagi!';
+    playSound('wrong');
+  }
+}
+
+// ===================================================
+// ===== MINI GAME 3: TEBAK DALIL =====
+// ===================================================
+const dalilData = [
+  {
+    ayat: 'وَلَا تَأْكُلُوا مِمَّا لَمْ يُذْكَرِ اسْمُ اللَّهِ عَلَيْهِ',
+    terjemah: '"Janganlah kamu memakan dari apa yang tidak disebut nama Allah atasnya"',
+    sumber: 'Q.S. Al-An\'am: 121',
+    answer: 'penyembelihan'
+  },
+  {
+    ayat: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
+    terjemah: '"Maka laksanakanlah salat karena Tuhanmu dan berkurbanlah"',
+    sumber: 'Q.S. Al-Kautsar: 2',
+    answer: 'kurban'
+  },
+  {
+    ayat: 'كُلُّ غُلَامٍ رَهِينٌ بِعَقِيقَتِهِ تُذْبَحُ عَنْهُ يَوْمَ السَّابِعِ',
+    terjemah: '"Setiap anak tergadai dengan akikahnya, disembelih untuknya pada hari ketujuh"',
+    sumber: 'H.R. Abu Dawud',
+    answer: 'akikah'
+  },
+  {
+    ayat: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',
+    terjemah: '"Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak"',
+    sumber: 'Q.S. Al-Kautsar: 1',
+    answer: 'kurban'
+  },
+  {
+    ayat: 'لَن يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا وَلَٰكِن يَنَالُهُ التَّقْوَىٰ مِنكُمْ',
+    terjemah: '"Allah tidak menerima daging maupun darahnya, tetapi yang sampai kepada-Nya adalah ketakwaanmu"',
+    sumber: 'Q.S. Al-Hajj: 37',
+    answer: 'kurban'
+  }
+];
+
+const dalilOptions = ['penyembelihan','akikah','kurban'];
+const dalilLabels = { penyembelihan:'Penyembelihan', akikah:'Akikah', kurban:'Kurban' };
+let g3Score = 0;
+
+function initGame3() { resetGame3(); }
+function resetGame3() {
+  g3Score = 0;
+  document.getElementById('g3Score').textContent = 0;
+  document.getElementById('game3Result').classList.add('hidden');
+  document.getElementById('game3Container').style.display = 'block';
+  document.getElementById('g3Feedback').className = 'feedback hidden';
+  renderDalilGame();
+}
+function restartGame3() { resetGame3(); }
+function renderDalilGame() {
+  const container = document.getElementById('dalilGame');
+  container.innerHTML = dalilData.map((d,i) => `
+    <div class="dalil-item">
+      <div class="dalil-ayat">${d.ayat}</div>
+      <div class="dalil-terjemah">${d.terjemah} — <strong>${d.sumber}</strong></div>
+      <select class="dalil-select" id="dalil-sel-${i}">
+        <option value="">-- Pilih Materi --</option>
+        ${dalilOptions.map(o => `<option value="${o}">${dalilLabels[o]}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+function checkDalilMatch() {
+  let correct = 0;
+  dalilData.forEach((d,i) => {
+    const sel = document.getElementById('dalil-sel-'+i);
+    if (!sel.value) return;
+    if (sel.value === d.answer) {
+      sel.className = 'dalil-select correct'; correct++;
+    } else {
+      sel.className = 'dalil-select wrong';
+    }
+  });
+  const unanswered = dalilData.filter((_,i) => !document.getElementById('dalil-sel-'+i).value).length;
+  if (unanswered > 0) {
+    showToast(`⚠️ Isi ${unanswered} soal yang kosong!`);
+    return;
+  }
+  g3Score = correct;
+  document.getElementById('g3Score').textContent = correct;
+  const fb = document.getElementById('g3Feedback');
+  fb.className = 'feedback ' + (correct >= 3 ? 'correct' : 'wrong');
+  fb.textContent = `${correct}/${dalilData.length} benar. ${correct >= 4 ? 'Luar biasa!' : correct >= 3 ? 'Bagus!' : 'Pelajari lagi!'}`;
+
+  setTimeout(() => {
+    document.getElementById('game3Container').style.display = 'none';
+    document.getElementById('game3Result').classList.remove('hidden');
+    document.getElementById('g3FinalScore').textContent = correct;
+    const xp = correct * 4 + (player.gamesPlayed.includes('game3') ? 0 : 20);
+    if (!player.gamesPlayed.includes('game3')) player.gamesPlayed.push('game3');
+    addXP(xp); savePlayer();
+    document.getElementById('g3XPEarned').textContent = '+' + xp + ' XP diperoleh';
+    if (correct >= 4) { launchConfetti(); playSound('levelup'); }
+  }, 2000);
+}
+
+// ===================================================
+// ===== KUIS AKHIR =====
+// ===================================================
+const quizQuestions = [
+  { q: 'Jumlah kambing akikah untuk anak laki-laki adalah...', opts: ['1 ekor','2 ekor','3 ekor','4 ekor'], a: 1 },
+  { q: 'Dalil penyembelihan hewan terdapat dalam surat...', opts: ['Al-Baqarah: 173','Al-An\'am: 121','Al-Kautsar: 2','Al-Maidah: 3'], a: 1 },
+  { q: 'Penyembelihan yang dilakukan di bagian dada (pada unta) disebut...', opts: ['Dzabhu','Nahru','\'Aqru','Qurban'], a: 1 },
+  { q: 'Berikut yang BUKAN syarat alat penyembelihan adalah...', opts: ['Tajam','Dapat memotong cepat','Terbuat dari gigi','Bersih'], a: 2 },
+  { q: 'Akikah dilaksanakan paling utama pada hari ke...', opts: ['3','5','7','10'], a: 2 },
+  { q: 'Hukum akikah dalam Islam adalah...', opts: ['Wajib','Sunah Muakkad','Mubah','Makruh'], a: 1 },
+  { q: 'Kurban boleh dilaksanakan pada tanggal...', opts: ['1-7 Dzulhijjah','8-9 Dzulhijjah','10-13 Dzulhijjah','14-20 Dzulhijjah'], a: 2 },
+  { q: 'Umur minimal sapi untuk hewan kurban adalah...', opts: ['1 tahun','2 tahun','3 tahun','5 tahun'], a: 1 },
+  { q: 'Satu ekor sapi kurban dapat mewakili berapa orang?', opts: ['1 orang','3 orang','5 orang','7 orang'], a: 3 },
+  { q: 'Dalil kurban terdapat dalam surat...', opts: ['Al-Hajj: 34','Al-Kautsar: 1-3','Al-An\'am: 121','Al-Baqarah: 196'], a: 1 },
+  { q: 'Kata "Kurban" berasal dari bahasa Arab yang berarti...', opts: ['Memotong','Mendekatkan diri','Membersihkan','Menyucikan'], a: 1 },
+  { q: 'Orang yang boleh menyembelih hewan dalam Islam adalah...', opts: ['Semua orang dewasa','Muslim atau Ahli Kitab','Hanya ulama','Hanya laki-laki'], a: 1 },
+  { q: 'Pembagian daging kurban untuk disedekahkan fakir miskin adalah...', opts: ['1/2 bagian','1/3 bagian','1/4 bagian','Seluruhnya'], a: 1 },
+  { q: 'Yang dimaksud dengan "Dzabhu" adalah...', opts: ['Menyembelih di bagian dada','Menyembelih di bagian leher','Menyembelih di bagian mana saja','Menyembelih dengan mesin'], a: 1 },
+  { q: 'Berikut yang BUKAN hikmah akikah adalah...', opts: ['Wujud syukur kepada Allah','Memperkenalkan anak kepada masyarakat','Menghapus dosa orang tua selamanya','Menghidupkan sunah Nabi'], a: 2 },
+  { q: 'Hewan akikah yang paling utama adalah...', opts: ['Sapi','Unta','Kambing/Domba','Kerbau'], a: 2 },
+  { q: 'Berikut yang membatalkan penyembelihan adalah...', opts: ['Menyembelih sambil duduk','Tidak membaca basmalah dengan sengaja','Menggunakan pisau besar','Menyembelih di pagi hari'], a: 1 },
+  { q: 'Sejarah kurban berawal dari kisah Nabi...', opts: ['Muhammad ﷺ','Musa a.s.','Ibrahim a.s.','Isa a.s.'], a: 2 },
+  { q: 'Daging akikah yang TIDAK boleh dilakukan adalah...', opts: ['Dimakan keluarga','Disedekahkan','Dijual','Diberikan tetangga'], a: 2 },
+  { q: '"Maka laksanakanlah salat karena Tuhanmu dan berkurbanlah" adalah terjemahan dari...', opts: ['Q.S. Al-An\'am: 121','Q.S. Al-Kautsar: 2','Q.S. Al-Hajj: 34','Q.S. Al-Baqarah: 196'], a: 1 }
+];
+
+let quizIndex = 0, quizScore = 0, quizTimer = null, quizTimeLeft = 30;
+
+function startQuiz() {
+  quizIndex = 0; quizScore = 0;
+  document.getElementById('quizResult').classList.add('hidden');
+  document.getElementById('quizContainer').style.display = 'block';
+  document.getElementById('quizScore').textContent = 0;
+  showQuizQuestion();
+}
+function restartQuiz() { startQuiz(); }
+
+function showQuizQuestion() {
+  if (quizIndex >= quizQuestions.length) { endQuiz(); return; }
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quizNum').textContent = `Soal ${quizIndex+1}/${quizQuestions.length}`;
+  document.getElementById('quizProgressFill').style.width = ((quizIndex/quizQuestions.length)*100) + '%';
+  document.getElementById('quizQuestion').textContent = q.q;
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = q.opts.map((o,i) => `
+    <button class="quiz-opt" onclick="answerQuiz(${i})">${'ABCD'[i]}. ${o}</button>
+  `).join('');
+  startQuizTimer();
+}
+
+function startQuizTimer() {
+  clearInterval(quizTimer);
+  quizTimeLeft = 30;
+  updateTimerDisplay();
+  quizTimer = setInterval(() => {
+    quizTimeLeft--;
+    updateTimerDisplay();
+    if (quizTimeLeft <= 0) {
+      clearInterval(quizTimer);
+      highlightCorrect();
+      setTimeout(() => { quizIndex++; showQuizQuestion(); }, 1500);
+    }
+  }, 1000);
+}
+function updateTimerDisplay() {
+  const el = document.getElementById('quizTimer');
+  el.textContent = '⏱ ' + quizTimeLeft + 's';
+  el.className = 'quiz-timer' + (quizTimeLeft <= 10 ? ' urgent' : '');
+}
+
+function answerQuiz(optIdx) {
+  clearInterval(quizTimer);
+  const q = quizQuestions[quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  opts[q.a].classList.add('correct');
+  if (optIdx === q.a) {
+    opts[optIdx].classList.add('correct');
+    quizScore++;
+    document.getElementById('quizScore').textContent = quizScore;
+    playSound('correct');
+  } else {
+    opts[optIdx].classList.add('wrong');
+    playSound('wrong');
+  }
+  quizIndex++;
+  setTimeout(showQuizQuestion, 1500);
+}
+
+function highlightCorrect() {
+  const q = quizQuestions[quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  if (opts[q.a]) opts[q.a].classList.add('correct');
+}
+
+function endQuiz() {
+  clearInterval(quizTimer);
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('quizResult').classList.remove('hidden');
+  const score = Math.round((quizScore / quizQuestions.length) * 100);
+  player.quizScore = score;
+  document.getElementById('quizFinalScore').textContent = score;
+  const xp = quizScore * 10 + 20;
+  addXP(xp); savePlayer();
+  document.getElementById('quizXPEarned').textContent = '+' + xp + ' XP diperoleh';
+
+  let icon = '😊', msg = 'Terus belajar ya!';
+  if (score >= 90) { icon='🏆'; msg='Luar biasa! Nilai sempurna!'; }
+  else if (score >= 80) { icon='🎉'; msg='Selamat! Kamu lulus dengan sangat baik!'; }
+  else if (score >= 70) { icon='😊'; msg='Bagus! Sedikit lagi mencapai nilai terbaik!'; }
+  else { icon='📚'; msg='Pelajari materi lagi dan coba sekali lagi!'; }
+  document.getElementById('quizResultIcon').textContent = icon;
+  document.getElementById('quizResultMsg').textContent = msg;
+
+  if (score >= 80) {
+    document.getElementById('certBtn').classList.remove('hidden');
+    if (!player.badges.includes('master')) {
+      player.badges.push('master');
+      savePlayer();
+    }
+    setTimeout(() => {
+      document.getElementById('popupMaster').classList.remove('hidden');
+      launchConfetti();
+      playSound('levelup');
+    }, 800);
+  } else {
+    document.getElementById('certBtn').classList.add('hidden');
+  }
+  saveLeaderboard();
+}
+
+function confirmExitQuiz() {
+  if (quizIndex > 0) {
+    if (confirm('Yakin keluar dari kuis? Progress akan hilang.')) {
+      clearInterval(quizTimer);
+      showScreen('screen-menu');
+    }
+  } else {
+    clearInterval(quizTimer);
+    showScreen('screen-menu');
+  }
+}
+
+// Quiz init is handled in showScreen()
+
+// ===== CERTIFICATE =====
+function generateCertificate() {
+  const lv = getCurrentLevel();
+  document.getElementById('certName').textContent = player.name;
+  document.getElementById('certScore').textContent = player.quizScore || '—';
+  document.getElementById('certXP').textContent = player.xp;
+  document.getElementById('certBadgeCount').textContent = player.badges.length;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const badgeRow = document.getElementById('certBadges');
+  const earnedBadges = BADGES.filter(b => player.badges.includes(b.id));
+  badgeRow.innerHTML = earnedBadges.map(b => `<span title="${b.name}">${b.icon}</span>`).join('');
+  showScreen('screen-certificate');
+}
+
+function printCertificate() {
+  window.print();
+}
+
+// ===== LEADERBOARD =====
+function saveLeaderboard() {
+  const lv = getCurrentLevel();
+  const data = JSON.parse(localStorage.getItem('pai_leaderboard') || '[]');
+  const existing = data.findIndex(d => d.name === player.name);
+  const entry = {
+    name: player.name,
+    xp: player.xp,
+    level: lv,
+    levelTitle: getLevelTitle(lv),
+    badges: player.badges.length,
+    quizScore: player.quizScore,
+    date: new Date().toLocaleDateString('id-ID')
+  };
+  if (existing >= 0) data[existing] = entry;
+  else data.push(entry);
+  data.sort((a,b) => b.xp - a.xp);
+  localStorage.setItem('pai_leaderboard', JSON.stringify(data.slice(0,20)));
+}
+
+function renderLeaderboard() {
+  saveLeaderboard();
+  const data = JSON.parse(localStorage.getItem('pai_leaderboard') || '[]');
+  const list = document.getElementById('leaderboardList');
+  if (!data.length) {
+    list.innerHTML = '<p class="empty-lb">Belum ada data. Mulai belajar dulu!</p>';
+    return;
+  }
+  const ranks = ['🥇','🥈','🥉'];
+  list.innerHTML = data.map((d,i) => `
+    <div class="lb-item ${d.name === player.name ? 'me' : ''}">
+      <div class="lb-rank">${i < 3 ? ranks[i] : (i+1)}</div>
+      <div class="lb-info">
+        <div class="lb-name">${d.name} ${d.name === player.name ? '(Kamu)' : ''}</div>
+        <div class="lb-sub">${d.levelTitle} · ${d.badges} badge · Nilai ${d.quizScore || 0}</div>
+      </div>
+      <div class="lb-xp">${d.xp} XP</div>
+    </div>
+  `).join('');
+}
+
+function clearLeaderboard() {
+  if (confirm('Hapus data kamu dari leaderboard?')) {
+    const data = JSON.parse(localStorage.getItem('pai_leaderboard') || '[]');
+    const filtered = data.filter(d => d.name !== player.name);
+    localStorage.setItem('pai_leaderboard', JSON.stringify(filtered));
+    localStorage.removeItem('pai_player');
+    player = { name:'Tamu', xp:0, level:1, badges:[], readTopics:[], completedLevels:[], quizScore:0, gamesPlayed:[] };
+    updateUI();
+    renderLeaderboard();
+    showScreen('screen-home');
+    showToast('Data dihapus.');
+  }
+}
+
+// ===== SAVE / LOAD =====
+function savePlayer() {
+  localStorage.setItem('pai_player', JSON.stringify(player));
+  saveLeaderboard();
+}
+function loadPlayer() {
+  const d = localStorage.getItem('pai_player');
+  if (d) {
+    try {
+      const saved = JSON.parse(d);
+      player = { ...player, ...saved };
+      // Re-mark read cards
+      setTimeout(() => {
+        player.readTopics.forEach(t => {
+          const card = document.querySelector('[data-topic="'+t+'"]');
+          if (card) {
+            card.classList.add('read');
+            const ri = card.querySelector('.read-indicator');
+            if (ri) ri.textContent = '✅ Sudah dibaca (+10 XP)';
+          }
+        });
+      }, 100);
+    } catch(e) { console.warn('Failed to load player:', e); }
+  }
+}
+</script></html>
